@@ -17,28 +17,46 @@ You can find installation instructions from [Download and install](https://emscr
 > export PATH={absolute path}/emsdk/upstream/bin:$PATH
 > ```
 
-### 2. Build ThorVG
+### 2. Build ThorVG with WASM Bindings
 
 ```bash
-# Enter ThorVG directory
-cd ./thorvg
-
-# If build_wasm exists, remove it
-rm -rf ./build_wasm
-
-# Build ThorVG using Emscripten
+# Build ThorVG and WASM bindings using Emscripten
 ./wasm_build.sh {absolute path}/emsdk/
 ```
 
-**Build Results**: You will get the following build results `thorvg.js` and `thorvg.wasm` in the `build_wasm/src/bindings/wasm/` folder.
+The build script will:
+1. Build the ThorVG core library from the `thorvg` submodule
+2. Build the WASM bindings from `wasm/lottie-player/`
+3. Use cross-compilation configurations from `wasm/wasm32*.txt`
+
+**Build Results**: You will get the following build results `thorvg.js` and `thorvg.wasm` in the `build_wasm/` folder.
+
+#### Backend-Specific Builds
+
+You can build for specific rendering backends:
+
+```bash
+# Software renderer (default)
+./wasm_build.sh sw {absolute path}/emsdk/
+
+# WebGL renderer
+./wasm_build.sh gl {absolute path}/emsdk/
+
+# WebGPU renderer
+./wasm_build.sh wg {absolute path}/emsdk/
+
+# Lite versions (smaller binary size)
+./wasm_build.sh sw-lite {absolute path}/emsdk/
+./wasm_build.sh gl-lite {absolute path}/emsdk/
+```
 
 ## Build the Web Component
 
 We use [npm](https://www.npmjs.com/package/npm) package manager to build and package web components.
 
 ```bash
-# Enter the ThorVG web directory
-cd ./thorvg.web
+# Install dependencies
+npm install
 
 # Build library
 npm run build
@@ -54,7 +72,7 @@ npm run build
 You will have these folders in the `./dist` directory:
 
 - `./` : Main library bundle
-- `sw` : Software Standard preset bundle  
+- `sw` : Software Standard preset bundle
 - `sw-lite` : Software Lite preset bundle
 - `gl` : WebGL Standard preset bundle
 - `gl-lite` : WebGL Lite preset bundle
@@ -91,6 +109,8 @@ npx http-server .
 ```
 
 #### Available Local Examples
+
+The `example/` directory contains the following test pages:
 
 - `index.html` : Default library example
 - `benchmark.html` : Monitor FPS/Memory Usage with multiple canvases
@@ -130,7 +150,6 @@ You can test the [ThorVG Viewer](https://github.com/thorvg/thorvg.viewer) with t
 git clone https://github.com/thorvg/thorvg.viewer.git
 
 # Copy the ThorVG WebAssembly code to the ThorVG viewer
-cd ./thorvg.web
 cp ./dist/thorvg.wasm ./dist/lottie-player.js /path/to/thorvg.viewer
 
 # Move to the thorvg.viewer repo and run index.html in your browser
@@ -150,7 +169,7 @@ You can test the latest WASM binary with the hosted [perf-test](https://thorvg-p
 
 ```bash
 # Install local lottie-player component in perf-test
-cd ./thorvg.web/perf-test
+cd ./perf-test
 npm install --save ../
 
 # Build perf-test
