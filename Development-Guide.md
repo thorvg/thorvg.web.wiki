@@ -6,8 +6,8 @@ This document provides comprehensive guidance for building and testing ThorVG we
 
 The ThorVG.Web monorepo contains two complementary packages:
 
-- **[@thorvg/lottie-player](./packages/lottie-player)**
-- **[@thorvg/webcanvas](./packages/webcanvas)**
+- **[@thorvg/lottie-player](https://github.com/thorvg/thorvg.web/tree/main/packages/lottie-player)**
+- **[@thorvg/webcanvas](https://github.com/thorvg/thorvg.web/tree/main/packages/webcanvas)**
 
 Both packages share the same ThorVG WASM core and support multiple render backends.
 
