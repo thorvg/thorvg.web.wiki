@@ -1,182 +1,315 @@
-# Building and Testing @thorvg/lottie-player
+# Building and Testing ThorVG Web Packages
 
-This document provides comprehensive guidance on:
-- Steps for locally building the @thorvg/lottie-player web library
-- Methods for testing the @thorvg/lottie-player web library
+This document provides comprehensive guidance for building and testing ThorVG web packages locally.
 
-## Generate WebAssembly Code
+## Overview
 
-### 1. Setup Emscripten
+The ThorVG.Web monorepo contains two complementary packages:
 
-We compile ThorVG to [WebAssembly](https://developer.mozilla.org/en-US/docs/WebAssembly) using Emscripten.
+- **[@thorvg/lottie-player](./packages/lottie-player)**
+- **[@thorvg/webcanvas](./packages/webcanvas)**
 
-You can find installation instructions from [Download and install](https://emscripten.org/docs/getting_started/downloads.html)
+Both packages share the same ThorVG WASM core and support multiple render backends.
 
-> **Note**: You may need to add the Emscripten path to your environment:
-> ```bash
-> export PATH={absolute path}/emsdk/upstream/bin:$PATH
-> ```
+## Prerequisites
 
-### 2. Build ThorVG with WASM Bindings
+### Required Tools
+
+- **Node.js 20+** and **pnpm 10+**
+- **[Emscripten SDK](https://emscripten.org/docs/getting_started/downloads.html)** - For WASM compilation
+- **Meson & Ninja** - Build system for ThorVG core
+
+### Environment Setup
+
+Set the `EMSDK` environment variable:
 
 ```bash
-# Build ThorVG and WASM bindings using Emscripten
-./wasm_build.sh {absolute path}/emsdk/
+export EMSDK={absolute path}/emsdk
 ```
 
-The build script will:
-1. Build the ThorVG core library from the `thorvg` submodule
-2. Build the WASM bindings from `wasm/lottie-player/`
-3. Use cross-compilation configurations from `wasm/wasm32*.txt`
-
-**Build Results**: You will get the following build results `thorvg.js` and `thorvg.wasm` in the `build_wasm/` folder.
-
-#### Backend-Specific Builds
-
-You can build for specific rendering backends:
+You may also need to add Emscripten to your PATH:
 
 ```bash
-# Software renderer (default)
-./wasm_build.sh sw {absolute path}/emsdk/
-
-# WebGL renderer
-./wasm_build.sh gl {absolute path}/emsdk/
-
-# WebGPU renderer
-./wasm_build.sh wg {absolute path}/emsdk/
-
-# Lite versions (smaller binary size)
-./wasm_build.sh sw-lite {absolute path}/emsdk/
-./wasm_build.sh gl-lite {absolute path}/emsdk/
+export PATH=$EMSDK/upstream/emscripten:$PATH
 ```
 
-## Build the Web Component
+## Packages
 
-We use [npm](https://www.npmjs.com/package/npm) package manager to build and package web components.
+### @thorvg/lottie-player
+
+#### Build from Source
 
 ```bash
+cd packages/lottie-player
+
 # Install dependencies
-npm install
+pnpm install
 
-# Build library
-npm run build
+# Build all preset variants (sw, gl, wg, sw-lite, gl-lite, wg-lite)
+pnpm run build
+
+# Watch mode for development
+pnpm run build:watch
 ```
 
-> **Important**: The environment variable `EMSDK` needs to be configured:
-> ```bash
-> export EMSDK={absolute path}/emsdk
-> ```
+#### Build Output Structure
 
-### Build Output Structure
+The `dist/` directory contains multiple preset folders:
 
-You will have these folders in the `./dist` directory:
+- **Main bundle** (`./`)
+- **Standard presets** - `sw/`, `gl/`, `wg/`
+- **Lite presets** - `sw-lite/`, `gl-lite/`, `wg-lite/`
 
-- `./` : Main library bundle
-- `sw` : Software Standard preset bundle
-- `sw-lite` : Software Lite preset bundle
-- `gl` : WebGL Standard preset bundle
-- `gl-lite` : WebGL Lite preset bundle
+Each folder includes:
+- `lottie-player.js` - Browser bundle
+- `lottie-player.esm.js` - ES Module bundle
+- `lottie-player.cjs.js` - CommonJS bundle
+- `lottie-player.d.ts` - TypeScript declarations
+- `thorvg.wasm` - WebAssembly binary
 
-Each folder contains these bundle files:
+> **Note**: `thorvg.js` is automatically removed during build as it's embedded in the bundle.
 
-- `lottie-player.js` : Web component for browsers
-- `lottie-player.js.map` : Source map for lottie-player.js
-- `lottie-player.esm.js` : Web component for NPM, using ECMAScript module format
-- `lottie-player.esm.js.map` : Source map for lottie-player.esm.js
-- `lottie-player.cjs.js` : Web component for NPM, using CommonJS module format
-- `lottie-player.cjs.js.map` : Source map for lottie-player.cjs.js
-- `lottie-player.d.ts` : TypeScript type declaration file
-- `thorvg.wasm` : The ThorVG WebAssembly binary
+#### Backend-Specific WASM Build
 
-> **Note**: The `thorvg.js` file is automatically removed after the build process as it's not needed in the final bundle.
+To rebuild WASM bindings for a specific backend:
+
+```bash
+cd packages/lottie-player
+
+# Build specific backend
+sh ./wasm_player_build.sh sw $EMSDK     # Software renderer
+sh ./wasm_player_build.sh gl $EMSDK     # WebGL renderer
+sh ./wasm_player_build.sh wg $EMSDK     # WebGPU renderer
+
+# Build lite variants (smaller binary)
+sh ./wasm_player_build.sh sw-lite $EMSDK
+sh ./wasm_player_build.sh gl-lite $EMSDK
+sh ./wasm_player_build.sh wg-lite $EMSDK
+```
 
 ---
 
-## Testing Methods
+### @thorvg/webcanvas
 
-To verify the results in the web library, you can use three different testing methods.
-
-### 1. Local Testing
-
-Build the library in watch mode, which will automatically rebuild it whenever files are changed.
+#### Build from Source
 
 ```bash
-# Build with watch mode
-npm run build:watch
+cd packages/webcanvas
 
-# Run local server to test (localhost:8080/example)
-npx http-server .
+# Install dependencies
+pnpm install
+
+# Build package
+pnpm run build
+
+# Watch mode for development
+pnpm run build:watch
 ```
 
-#### Available Local Examples
+#### Build Output Structure
 
-The `example/` directory contains the following test pages:
+The `dist/` directory contains:
+- `webcanvas.js` - Browser bundle
+- `webcanvas.esm.js` - ES Module bundle
+- `webcanvas.cjs.js` - CommonJS bundle
+- `webcanvas.d.ts` - TypeScript declarations
+- `thorvg.wasm` - WebAssembly binary (supports all backends: sw/gl/wg)
 
-- `index.html` : Default library example
-- `benchmark.html` : Monitor FPS/Memory Usage with multiple canvases
-- `lottie.html` : Multiple animation check
-- `software.html` : Example for software preset binary
-- `software-lite.html` : Example for software lightweight preset binary
-- `webgl.html` : Example for WebGL preset binary
-- `webgl-lite.html` : Example for WebGL lightweight preset binary
-- `webgpu.html` : Example for WebGPU engine
+#### Rebuild WASM Bindings
 
-### 2. Frontend Framework Testing
-
-Framework testing is necessary to ensure that new updates do not compromise the library's stability.
-
-You can replace the published package with your local build:
+WebCanvas WASM includes all rendering backends in a single binary:
 
 ```bash
-cd /path/to/any/npm-project
+cd packages/webcanvas
+
+# Rebuild WASM with all backends
+sh ./wasm_wcanvas_build.sh $EMSDK
+```
+
+The build process:
+1. Builds ThorVG core library from `thorvg/` submodule
+2. Builds WASM bindings from `wasm/webcanvas/`
+3. Uses cross-compilation configs from `wasm/wasm32*.txt`
+4. Outputs `thorvg.{wasm,js,d.ts}` to `build_wasm_wcanvas/`
+
+---
+
+## Testing & Development Tools
+
+### Playground
+
+You can explore various examples with hosted [playground](https://thorvg-playground.vercel.app/).
+
+
+#### Local Setup
+
+```bash
+cd playground
+
+# Install dependencies
+yarn install
+
+# Development mode (localhost:3001)
+yarn dev
+
+# Production build
+yarn build
+yarn start
+```
+
+#### Using Local WebCanvas Build
+
+To test with a locally modified `@thorvg/webcanvas`:
+
+```bash
+# 1. Build webcanvas package
+cd packages/webcanvas
+pnpm install
+pnpm run build
+
+# 2. Link to playground
+cd ../../playground
+yarn add ../packages/webcanvas
+
+# 3. Start dev server
+yarn dev
+```
+
+---
+
+### Performance Testing
+
+You can test the latest WASM binary with the hosted [perf-test](https://thorvg-perf-test.vercel.app/).
+
+#### Local Setup
+
+```bash
+cd perf-test
+
+# Install dependencies
+yarn install
+
+# Development mode (localhost:3000)
+yarn dev
+
+# Production build
+yarn build
+yarn start
+```
+
+#### Using Local Lottie Player Build
+
+To test with a locally modified `@thorvg/lottie-player`:
+
+```bash
+# 1. Build lottie-player package
+cd packages/lottie-player
+pnpm install
+pnpm run build
+
+# 2. Link to perf-test
+cd ../../perf-test
+yarn add ../packages/lottie-player
+
+# 3. Start dev server
+yarn dev
+```
+
+---
+
+### Local Examples Testing
+
+Test packages directly using the included HTML examples.
+
+#### Lottie Player Examples
+
+```bash
+cd packages/lottie-player
+
+# Build in watch mode
+pnpm run build:watch
+
+# In another terminal, serve examples
+npx http-server . -p 8080
+# Visit http://localhost:8080/examples/
+```
+
+Available examples in `examples/`:
+- `software.html` - Software renderer preset
+- `software-lite.html` - Software lite preset
+- `webgl.html` - WebGL renderer preset
+- `webgl-lite.html` - WebGL lite preset
+- `webgpu.html` - WebGPU renderer
+- `benchmark.html` - FPS/memory monitoring
+
+#### WebCanvas Examples
+
+```bash
+cd packages/webcanvas
+
+# Build in watch mode
+pnpm run build:watch
+
+# In another terminal, serve examples
+npx http-server . -p 8080
+# Visit http://localhost:8080/examples/
+```
+
+Available examples in `examples/`:
+- `basic-usage.html` - Getting started with shapes
+- `animation-example.html` - Frame-based animations
+- `scene.html` - Hierarchical grouping
+- `picture-example.html` - SVG and image loading
+- `text-example.html` - Typography and fonts
+- `live-editor.html` - Interactive code playground
+
+---
+
+### Framework Integration Testing
+
+Test packages in real-world framework environments to ensure compatibility.
+
+#### Replace Published Package with Local Build
+
+```bash
+cd /path/to/your/project
+
+# For lottie-player
 npm uninstall @thorvg/lottie-player
-npm install /path/to/thorvg.web
+npm install /path/to/thorvg.web/packages/lottie-player
+
+# For webcanvas
+npm uninstall @thorvg/webcanvas
+npm install /path/to/thorvg.web/packages/webcanvas
 ```
 
 #### Framework Examples
 
-We strongly recommend testing with major frameworks:
+Test with the included framework examples:
 
-- [React](https://codesandbox.io/p/devbox/thorvg-lottieplayer-react-hkkrq3)
-- [VueJS](https://codesandbox.io/p/devbox/thorvg-lottieplayer-vue-758h3l)
-- [Svelte](https://codesandbox.io/p/devbox/thorvg-lottieplayer-svelte-xd4zp6)
+- **React** - `examples/react/`
+- **Vue** - `examples/vue/`
+- **Svelte** - `examples/svelte/`
 
-### 3. ThorVG Viewer Testing
+Or use these CodeSandbox templates:
+- [React Example](https://codesandbox.io/p/devbox/thorvg-lottieplayer-react-hkkrq3)
+- [Vue Example](https://codesandbox.io/p/devbox/thorvg-lottieplayer-vue-758h3l)
+- [Svelte Example](https://codesandbox.io/p/devbox/thorvg-lottieplayer-svelte-xd4zp6)
 
-You can test the [ThorVG Viewer](https://github.com/thorvg/thorvg.viewer) with the new WebAssembly code.
+---
+
+### ThorVG Viewer Testing
+
+Test WebAssembly binaries with the [ThorVG Viewer](https://github.com/thorvg/thorvg.viewer).
 
 ```bash
-# Prepare the ThorVG viewer
+# Clone ThorVG Viewer
 git clone https://github.com/thorvg/thorvg.viewer.git
 
-# Copy the ThorVG WebAssembly code to the ThorVG viewer
-cp ./dist/thorvg.wasm ./dist/lottie-player.js /path/to/thorvg.viewer
+# Copy WASM files
+cp packages/lottie-player/dist/thorvg.wasm packages/lottie-player/dist/lottie-player.js /path/to/thorvg.viewer
 
-# Move to the thorvg.viewer repo and run index.html in your browser
-{absolute path}/emsdk/upstream/emscripten/emrun --browser chrome ./index.html
-```
-
-## Performance Testing
-
-### ThorVG Performance Test
-
-You can test the latest WASM binary with the hosted [perf-test](https://thorvg-perf-test.vercel.app).
-
-#### Local Performance Testing
-
-1. Follow the "Build the Web Component" section above
-2. Build local perf-test:
-
-```bash
-# Install local lottie-player component in perf-test
-cd ./perf-test
-npm install --save ../
-
-# Build perf-test
-npm run build
-
-# After build step, you should have ./out directory in ./perf-test
-
-# Host the built application
-npx http-server ./out
+# Run with Emscripten
+cd /path/to/thorvg.viewer
+$EMSDK/upstream/emscripten/emrun --browser chrome ./index.html
 ```
