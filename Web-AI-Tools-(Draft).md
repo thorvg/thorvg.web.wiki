@@ -15,7 +15,7 @@ WebCanvas ships with built-in support for AI-assisted development. Two complemen
 
 Place `SKILL.md` in your project root (or point your AI tool at it) so the agent has full context when writing WebCanvas code.
 
-**File:** [`packages/webcanvas/SKILL.md`](../SKILL.md)
+**File:** [`packages/webcanvas/skills`](https://github.com/thorvg/thorvg.web/skills)
 
 ---
 
