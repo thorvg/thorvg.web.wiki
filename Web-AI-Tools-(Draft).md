@@ -8,12 +8,12 @@ WebCanvas ships with built-in support for AI-assisted development. Two complemen
 
 `SKILL.md` is a structured prompt guide for AI coding agents (Claude Code, Cursor, Copilot, etc.). It tells the agent:
 
-- When to reach for `@thorvg/webcanvas` vs. other rendering approaches
-- Which renderer to pick (`gl` / `wg` / `sw`) and why
-- Critical patterns to follow — initialization, animation callbacks, memory cleanup
-- Common tasks with copy-paste code snippets
+- When to reach for `@thorvg/webcanvas`
+- Renderer Selection Guidance (`gl` / `wg` / `sw`)
+- Advanced patterns to follow (initialization, animation callbacks, memory cleanup)
+- Common tasks with copy-paste code snippets based on Playground
 
-Place `SKILL.md` in your project root (or point your AI tool at it) so the agent has full context when writing WebCanvas code.
+Place `skills/**/SKILL.md` in your project root (or point your AI tool at it) so the agent has full context when writing WebCanvas code.
 
 **File:** [`packages/webcanvas/skills`](https://github.com/thorvg/thorvg.web/skills)
 
