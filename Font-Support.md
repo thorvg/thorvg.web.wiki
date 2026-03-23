@@ -16,11 +16,9 @@ ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 +-=().
 A tool for embedding the default font into the WASM binary.
 Converts a TTF file into a C++ header with LZSS-compressed data.
 
-### Source Code
+- Source Code : [font_to_hex.py](https://github.com/user-attachments/files/26173984/font_to_hex.py)
 
-[font_to_hex.py](https://github.com/user-attachments/files/26173984/font_to_hex.py)
-
-### Usage
+- Usage
 
 
 ```bash
