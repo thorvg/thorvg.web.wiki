@@ -1,5 +1,3 @@
-# Web AI Tools
-
 WebCanvas ships with built-in support for AI-assisted development. Two complementary pieces cover different use cases.
 
 ---
