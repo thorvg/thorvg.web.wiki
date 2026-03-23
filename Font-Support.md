@@ -4,7 +4,8 @@ ThorVG Web adopts default font, enabling essential glyph rendering even in envir
 
 ## Default Font Information
 
-- DM Sans : https://fonts.google.com/specimen/DM+Sans?preview.script=Latn
+- DM Sans : https://fonts.google.com/specimen/DM+Sans
+- LICENSE : https://fonts.google.com/specimen/DM+Sans/license
 - Included Glyphs
 ```
 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 +-=().
