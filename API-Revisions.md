@@ -9,8 +9,7 @@
   | JS API | C API | Issue |
   |--------|-------|-------|
   | `resetEffects()` | `_tvg_scene_clear_effects` | Inconsistent with other `remove()`/`clear()` patterns. C API uses `clear`, JS uses `reset` |
-  | `fillEffect(r,g,b,a)` | `_tvg_scene_add_effect_fill` | All other effect methods (`gaussianBlur`, `dropShadow`, `tint`, `tritone`) follow noun-only pattern; `fillEffect` alone mixes
-  verb+noun |
+  | `fillEffect(r,g,b,a)` | `_tvg_scene_add_effect_fill` | All other effect methods (`gaussianBlur`, `dropShadow`, `tint`, `tritone`) follow noun-only pattern |
 
 
 
@@ -32,6 +31,5 @@
 
   | JS API | C API | Issue |
   |--------|-------|-------|
-  | `setStops(...stops)` | `_tvg_gradient_set_color_stops` (deferred via `_applyStops`) | Sits alongside `addStop()` and `clearStops()`, but only `setStops` exposes a `set` prefix —
-  inconsistent within the same class |
+  | `setStops(...stops)` | `_tvg_gradient_set_color_stops` (deferred via `_applyStops`) | Sits alongside `addStop()` and `clearStops()`, but only `setStops` exposes a `set` prefix inconsistent within the same class |
 
