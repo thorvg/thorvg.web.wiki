@@ -1,3 +1,5 @@
+Vitest provides tools to measure statement, branch, function, and line coverage alongside unit tests and report the results.
+
 Run Test:
 
 ```sh
@@ -5,7 +7,7 @@ pnpm --filter @thorvg/webcanvas test # SW engine
 pnpm --filter @thorvg/webcanvas test:gl # GL engine (Browser)
 pnpm --filter @thorvg/webcanvas test:wg # WG engine (Browser)
 
-pnpm --filter @thorvg/webcanvas test:coverage # Coverage html
+pnpm --filter @thorvg/webcanvas test:coverage # Coverage html (packages/webcanvas/coverage/index.html)
 ```
 
 The last update: 26/Mar/2026
