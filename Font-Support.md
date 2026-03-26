@@ -1,4 +1,7 @@
-# Default Font Embedding
+# FontProvider (WebCanvas)
+(place holder)
+
+# Default Font
 
 ThorVG Web adopts default font, enabling essential glyph rendering even in environments where no font is explicitly loaded.
 
@@ -11,7 +14,7 @@ ThorVG Web adopts default font, enabling essential glyph rendering even in envir
 ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 +-=().
 ```
 
-## Embedding tool
+## Default Font Embedding
 
 A tool for embedding the default font into the WASM binary.
 Converts a TTF file into a C++ header with LZSS-compressed data.
