@@ -2,8 +2,6 @@
 
 - Convention **mismatch** with ThorVG API or **JS-only layer** without naming alignment
 
-  ---
-
   ## 1. Scene — Effects
 
   | JS API | C API | Issue |
