@@ -1,5 +1,30 @@
 # FontProvider (WebCanvas)
-(place holder)
+
+> [!NOTE]  
+> FontProvider is currently in beta and is not included in the stable NPM release.
+
+WebCanvas provides a FontProvider abstraction that lets you instantly use common font families without handling font binaries. By connecting to an external font backend, fonts can be loaded on demand with zero binary management.
+
+[Fontsource](https://fontsource.org) is included as the default provider, while a flexible API allows you to extend FontProvider to integrate your own backend seamlessly.
+
+### Usage
+```ts
+import { FontsourceProvider } from '@thorvg/webcanvas';
+
+// Connect to own backend
+TVG.Font.provider({
+    fetch: async (name, options) => {
+      const res = await fetch(`https://my-cdn.com/fonts/${name}.ttf`);
+      return { data: new Uint8Array(await res.arrayBuffer()), type: 'ttf' };
+    }
+});
+
+// Load from font provider
+await TVG.Font.load('my-font');
+
+// Reset to default provider
+TVG.Font.provider(new FontsourceProvider());
+```
 
 # Default Font
 
