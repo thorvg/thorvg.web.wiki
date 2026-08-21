@@ -1,5 +1,6 @@
 This page provides guidance for internal developers on using the ThorVG Perf-Test.
 
-### Enable the Developer functions
-Types "__tvg.internal()" in the developer console to enable hidden functions.
-<img width="344" height="113" alt="image" src="https://github.com/user-attachments/assets/b87c5062-7cd2-45ed-8bd6-ef99c5d9fa85" />
+## Enable Developer Functions
+Type `__tvg.internal()` in the developer console to enable hidden functions. This enables the hidden "Benchmark" and "Engine Version" options in the UI menu.
+
+<img width="345" height="67" alt="image" src="https://github.com/user-attachments/assets/4cf95dd5-b07d-427b-ae72-2ecc2b36aad6" />
