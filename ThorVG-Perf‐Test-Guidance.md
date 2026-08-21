@@ -15,8 +15,8 @@ __tvg.internal(false)   // disable
 
 A dropdown in the header switches which build of `@thorvg/webcanvas` the page runs on. Options are:
 
-- **Local** — the version bundled with the app, taken from the workspace package.
-- **Any published npm version** — the list is fetched from the npm registry when the dropdown first opens.
+- **Local** : the version bundled with the app, taken from the workspace package.
+- **Public npm version** : the list is fetched from the npm registry when the dropdown first opens.
 
 ### Benchmark
 
