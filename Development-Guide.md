@@ -140,40 +140,26 @@ The build process:
 
 You can explore various examples with hosted [playground](https://thorvg-playground.vercel.app/).
 
-
 #### Local Setup
 
-```bash
-cd playground
+The playground is a pnpm workspace package (`apps/playground`) linked to the local `@thorvg/webcanvas` source, so the webcanvas package must be built first.
 
-# Install dependencies
-yarn install
+```bash
+# From the repository root
+pnpm install
+
+# Build the local webcanvas package
+pnpm --filter @thorvg/webcanvas build
 
 # Development mode (localhost:3001)
-yarn dev
+pnpm --filter thorvg-playground dev
 
 # Production build
-yarn build
-yarn start
+pnpm --filter thorvg-playground build
+pnpm --filter thorvg-playground start
 ```
 
-#### Using Local WebCanvas Build
-
-To test with a locally modified `@thorvg/webcanvas`:
-
-```bash
-# 1. Build webcanvas package
-cd packages/webcanvas
-pnpm install
-pnpm run build
-
-# 2. Link to playground
-cd ../../playground
-yarn add ../packages/webcanvas
-
-# 3. Start dev server
-yarn dev
-```
+> **Note**: Local builds always use the workspace `@thorvg/webcanvas`. The hosted version is deployed against the latest npm release.
 
 ---
 
@@ -183,36 +169,21 @@ You can test the latest WASM binary with the hosted [perf-test](https://thorvg-p
 
 #### Local Setup
 
-```bash
-cd perf-test
+The perf-test app is a pnpm workspace package (`apps/perf-test`) linked to the local `@thorvg/webcanvas` source, so the webcanvas package must be built first.
 
-# Install dependencies
-yarn install
+```bash
+# From the repository root
+pnpm install
+
+# Build the local webcanvas package
+pnpm --filter @thorvg/webcanvas build
 
 # Development mode (localhost:3000)
-yarn dev
+pnpm --filter thorvg-perf-test dev
 
 # Production build
-yarn build
-yarn start
-```
-
-#### Using Local Lottie Player Build
-
-To test with a locally modified `@thorvg/lottie-player`:
-
-```bash
-# 1. Build lottie-player package
-cd packages/lottie-player
-pnpm install
-pnpm run build
-
-# 2. Link to perf-test
-cd ../../perf-test
-yarn add ../packages/lottie-player
-
-# 3. Start dev server
-yarn dev
+pnpm --filter thorvg-perf-test build
+pnpm --filter thorvg-perf-test start
 ```
 
 ---
