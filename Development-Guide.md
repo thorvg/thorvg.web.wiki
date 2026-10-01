@@ -152,11 +152,11 @@ pnpm install
 pnpm --filter @thorvg/webcanvas build
 
 # Development mode (localhost:3001)
-pnpm --filter thorvg-playground dev
+pnpm --filter playground dev
 
 # Production build
-pnpm --filter thorvg-playground build
-pnpm --filter thorvg-playground start
+pnpm --filter playground build
+pnpm --filter playground start
 ```
 
 > **Note**: Local builds always use the workspace `@thorvg/webcanvas`. The hosted version is deployed against the latest npm release.
@@ -179,11 +179,11 @@ pnpm install
 pnpm --filter @thorvg/webcanvas build
 
 # Development mode (localhost:3000)
-pnpm --filter thorvg-perf-test dev
+pnpm --filter perf-test dev
 
 # Production build
-pnpm --filter thorvg-perf-test build
-pnpm --filter thorvg-perf-test start
+pnpm --filter perf-test build
+pnpm --filter perf-test start
 ```
 
 ---
