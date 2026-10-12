@@ -1,5 +1,3 @@
-# Coding Convention
-
 This guide defines the coding conventions followed in the ThorVG Web project. It applies to the TypeScript source files across the packages. For the C++ binding code, please follow the [ThorVG Coding Convention](https://github.com/thorvg/thorvg/wiki/Coding-Convention).
 
 ### General
