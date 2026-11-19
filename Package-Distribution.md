@@ -1,7 +1,7 @@
-(Placeholder)
-
 ## NPM
 
 ## UNPKG
 
-## JS Deliver
+## jsDelivr
+
+## esm.sh
