@@ -29,6 +29,24 @@ const TVG = await ThorVG.init();
 console.log('ThorVG ready', TVG);
 ```
 
+**Publishing from a local machine**
+
+```bash
+# 1. Build
+git checkout webcanvas@x.y.z
+git submodule update --init --recursive
+
+pnpm install --frozen-lockfile
+cd packages/webcanvas
+pnpm run build
+pnpm lint && pnpm typecheck && pnpm test
+
+# 2. Publish
+npm login
+npm pack --dry-run
+npm publish --access public # npm asks 2FA code before publishing
+```
+
 ## UNPKG
 
 Mirrored from npm automatically.
